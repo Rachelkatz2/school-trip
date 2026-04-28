@@ -1,130 +1,111 @@
-# מערכת לניהול טיול שנתי
+# School Trip Management System
 
-פרויקט בית ספרי לניהול תלמידות ומורות בזמן טיול שנתי.
-המערכת מאפשרת למורות לנהל רשימת תלמידות לפי כיתה, לקבל עדכוני מיקום, להציג את התלמידות על מפה, ולזהות תלמידות שנמצאות במרחק חריג מהמורה שלהן.
+A web system for managing teachers and students during a school trip.
+Teachers can add students, update locations, view locations on a map, and get an alert when a student is more than 3 km away from a teacher in the same class.
 
-## טכנולוגיות
+## Technologies
 
-- React + Vite
-- Express.js
-- Leaflet / React Leaflet
-- שמירת נתונים בקובץ JSON
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express
+- SQLite
+- Leaflet
 
-## יכולות מרכזיות
+## Installation
 
-- הוספת מורות ותלמידות למערכת
-- התחברות מורה לפי תעודת זהות וסיסמה
-- שמירת התחברות גם אחרי רענון הדפדפן
-- חשיפת המאגר דרך API למורות בלבד
-- שליפת כל התלמידות של מורה לפי הכיתה שלה
-- קבלת עדכוני מיקום בפורמט JSON כפי שמוגדר בדרישות
-- הצגת מיקומי התלמידות על מפה
-- בדיקת מרחק בין כל תלמידה למורה של אותה כיתה
-- סימון והתראה כאשר תלמידה נמצאת במרחק של יותר מ-3 ק"מ מהמורה
-- שמירת הנתונים בקובץ `server/data/people.json`
-
-## מבנה הפרויקט
-
-```text
-hadasim-project/
-├── src/
-│   ├── components/
-│   │   ├── AddPersonForm.jsx
-│   │   ├── LoginForm.jsx
-│   │   └── PersonCard.jsx
-│   ├── utils/
-│   │   └── location.js
-│   ├── api.js
-│   ├── App.jsx
-│   ├── constants.js
-│   ├── index.css
-│   ├── main.jsx
-│   └── MapComponent.jsx
-├── server/
-│   ├── constants.js
-│   ├── server.js
-│   ├── storage.js
-│   └── data/
-│       └── people.json
-└── package.json
-```
-
-## התקנה והרצה
-
-יש להתקין תלויות גם לצד הלקוח וגם לצד השרת.
+Install the client dependencies:
 
 ```bash
 npm install
 ```
+
+Install the server dependencies:
 
 ```bash
 cd server
 npm install
 ```
 
-הרצת השרת:
+## Running The Project
+
+Run the server from the main project folder:
 
 ```bash
 node server/server.js
 ```
 
-אם נמצאים בתוך תיקיית `server`, אפשר להריץ:
-
-```bash
-node server.js
-```
-
-הרצת צד הלקוח בטרמינל נוסף, מתוך תיקיית הפרויקט הראשית:
+Run the client in another terminal:
 
 ```bash
 npm run dev
 ```
 
-לאחר מכן פותחים בדפדפן את הכתובת שמופיעה בטרמינל, בדרך כלל:
+Open the website:
 
 ```text
 http://localhost:5173
 ```
 
-## אופן שימוש
+The server runs on:
 
-1. בהפעלה הראשונה מוסיפים מורה ראשונה למערכת.
-2. לאחר מכן מתחברים כמורה עם תעודת זהות וסיסמה.
-3. מורה מחוברת יכולה להוסיף תלמידות ומורות נוספות.
-4. כל תלמידה משויכת לכיתה.
-5. המערכת מציגה למורה את התלמידות שבכיתה שלה.
-6. כפתור שליחת המיקום מדמה קבלת מיקום ממכשיר איכון.
-7. המפה מציגה את מיקומי התלמידות.
-8. אם תלמידה רחוקה יותר מ-3 ק"מ מהמורה של אותה כיתה, תופיע התראת חריגה.
+```text
+http://localhost:5000
+```
+
+The SQLite database is created automatically when the server runs:
+
+```text
+server/data/school-trip.db
+```
+
+## How To Use
+
+1. If the system is empty, first add a teacher.
+2. Log in with the teacher's ID number and password.
+3. Add students or additional teachers.
+4. Use the location button to simulate a tracking device sending a location update.
+5. View student locations on the map.
+6. If a student is more than 3 km away from a teacher in the same class, an alert is shown.
+
+## Screenshots
+
+### Login
+
+![Login screen](screenshots/login.png)
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Students And Distance Alert
+
+![Students and distance alert](screenshots/students-alert.png)
+
+### Map
+
+![Map](screenshots/map.png)
 
 ## API
 
-כתובת ברירת המחדל של השרת:
+After a teacher logs in, the server returns a token.
+Protected requests use this header:
 
 ```text
-http://localhost:3001
+x-teacher-token: token-from-login
 ```
 
-חלק מהקריאות מוגנות ומותרות למורות בלבד.
-בקריאות מוגנות יש לשלוח את מספר תעודת הזהות של המורה בכותרת:
-
-```text
-x-teacher-id-number: 123456789
-```
-
-### נתיבי API עיקריים
-
-| Method | Path | תיאור |
+| Method | Path | Description |
 | --- | --- | --- |
-| `GET` | `/` | בדיקת תקינות בסיסית של השרת |
-| `GET` | `/setup-status` | בדיקה האם כבר קיימת מורה במערכת |
-| `POST` | `/login` | התחברות מורה |
-| `GET` | `/people` | שליפת כל המאגר, למורות בלבד |
-| `POST` | `/people` | הוספת תלמידה או מורה |
-| `GET` | `/teachers/:idNumber/students` | שליפת כל התלמידות בכיתה של המורה |
-| `POST` | `/locations` | עדכון מיקום לפי פורמט מכשיר האיכון |
+| `GET` | `/setup-status` | Checks if a teacher already exists |
+| `POST` | `/login` | Logs in a teacher |
+| `GET` | `/people` | Returns all saved people for logged-in teachers only |
+| `POST` | `/people` | Adds a student or teacher |
+| `GET` | `/teachers/:idNumber/students` | Returns the students in the teacher's class |
+| `POST` | `/locations` | Updates a location |
 
-### דוגמה לעדכון מיקום
+Example location payload:
 
 ```json
 {
@@ -145,32 +126,13 @@ x-teacher-id-number: 123456789
 }
 ```
 
-השרת ממיר את הקואורדינטות לפורמט עשרוני, מעדכן את המשתמש המתאים לפי `ID`, ושומר את המיקום האחרון שלו.
+## Assumptions And Shortcuts
 
-## סקריפטים שימושיים
+- The location button simulates an external tracking device.
+- The button sends the same JSON format that an external device would send.
+- The map and lists refresh every 5 seconds.
+- Distance is checked only when both the student and a teacher from the same class have locations.
+- The login token is temporary. If the server restarts, the teacher may need to log in again.
+- The database file is created automatically and is not uploaded to GitHub.
 
-```bash
-npm run dev
-```
-
-מריץ את צד הלקוח במצב פיתוח.
-
-```bash
-npm run build
-```
-
-יוצר גרסת production של צד הלקוח.
-
-```bash
-npm run lint
-```
-
-מריץ בדיקת תקינות לקוד צד הלקוח.
-
-## הערות
-
-- כפתור שליחת המיקום נועד להדגים קבלת מיקום ממכשיר איכון, מאחר שאין בפרויקט מכשירים אמיתיים.
-- מנגנון ההתחברות פשוט ומתאים לפרויקט לימודי. במערכת אמיתית כדאי להשתמש באימות מתקדם יותר, למשל JWT.
-- קובץ הנתונים `server/data/people.json` נוצר אוטומטית ואינו נשמר ב-Git.
-- המרחק החריג מוגדר בקוד כ-3 ק"מ.
 

@@ -156,6 +156,17 @@ button {
   font-size: 14px;
 }
 
+.form-note {
+  margin: 0 0 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: #eff6ff;
+  color: #1e3a8a;
+  border: 1px solid #bfdbfe;
+  font-weight: bold;
+  text-align: center;
+}
+
 .form-input,
 .filter-box__input {
   width: 100%;

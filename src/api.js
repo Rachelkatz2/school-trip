@@ -1,11 +1,9 @@
 const API_URL = "http://localhost:5000";
 
-// Protected API calls identify the logged-in teacher using this header.
-function getTeacherHeaders(teacherIdNumber) {
-  return teacherIdNumber ? { "x-teacher-id-number": teacherIdNumber } : {};
+function getTeacherHeaders(token) {
+  return token ? { "x-teacher-token": token } : {};
 }
 
-// Shared fetch helper that turns API errors into thrown JavaScript errors.
 async function request(path, options = {}) {
   const response = await fetch(`${API_URL}${path}`, options);
   const data = await response.json();
@@ -23,24 +21,24 @@ export function getSetupStatus() {
   return request("/setup-status");
 }
 
-export function getPeople(teacherIdNumber) {
+export function getPeople(token) {
   return request("/people", {
-    headers: getTeacherHeaders(teacherIdNumber),
+    headers: getTeacherHeaders(token),
   });
 }
 
-export function getTeacherStudents(teacherIdNumber) {
+export function getTeacherStudents(teacherIdNumber, token) {
   return request(`/teachers/${teacherIdNumber}/students`, {
-    headers: getTeacherHeaders(teacherIdNumber),
+    headers: getTeacherHeaders(token),
   });
 }
 
-export function addPerson(person, teacherIdNumber) {
+export function addPerson(person, token) {
   return request("/people", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...getTeacherHeaders(teacherIdNumber),
+      ...getTeacherHeaders(token),
     },
     body: JSON.stringify(person),
   });

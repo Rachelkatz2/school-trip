@@ -1,34 +1,96 @@
-const fs = require("fs/promises");
+const fs = require("fs");
 const path = require("path");
+const { DatabaseSync } = require("node:sqlite");
 
 const DATA_DIR = path.join(__dirname, "data");
-const PEOPLE_FILE = path.join(DATA_DIR, "people.json");
+const DB_FILE = path.join(DATA_DIR, "school-trip.db");
 
-// Creates the data folder/file on first run so the server can persist people.
-async function ensureDataFile() {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+let database;
+
+function getDatabase() {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+
+  if (!database) {
+    database = new DatabaseSync(DB_FILE);
+    database.exec(`
+      CREATE TABLE IF NOT EXISTS people (
+        id INTEGER PRIMARY KEY,
+        type TEXT NOT NULL,
+        fullName TEXT NOT NULL,
+        idNumber TEXT NOT NULL UNIQUE,
+        className TEXT NOT NULL,
+        password TEXT,
+        lat REAL,
+        lng REAL,
+        lastUpdate TEXT
+      )
+    `);
+  }
+
+  return database;
+}
+
+function rowToPerson(row) {
+  return {
+    id: row.id,
+    type: row.type,
+    fullName: row.fullName,
+    idNumber: row.idNumber,
+    className: row.className,
+    password: row.password,
+    lat: row.lat,
+    lng: row.lng,
+    lastUpdate: row.lastUpdate,
+  };
+}
+
+async function loadPeople() {
+  const db = getDatabase();
+  const rows = db.prepare("SELECT * FROM people ORDER BY id").all();
+  return rows.map(rowToPerson);
+}
+
+async function savePeople(people) {
+  const db = getDatabase();
+  const insertPerson = db.prepare(`
+    INSERT INTO people (
+      id,
+      type,
+      fullName,
+      idNumber,
+      className,
+      password,
+      lat,
+      lng,
+      lastUpdate
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+
+  db.exec("BEGIN");
 
   try {
-    await fs.access(PEOPLE_FILE);
-  } catch {
-    await fs.writeFile(PEOPLE_FILE, "[]\n", "utf8");
+    db.exec("DELETE FROM people");
+
+    people.forEach((person) => {
+      insertPerson.run(
+        person.id,
+        person.type,
+        person.fullName,
+        person.idNumber,
+        person.className,
+        person.password,
+        person.lat,
+        person.lng,
+        person.lastUpdate
+      );
+    });
+
+    db.exec("COMMIT");
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
   }
-}
-
-// Loads the saved people list from disk when the server starts.
-async function loadPeople() {
-  await ensureDataFile();
-
-  const fileContent = await fs.readFile(PEOPLE_FILE, "utf8");
-  const people = JSON.parse(fileContent);
-
-  return Array.isArray(people) ? people : [];
-}
-
-// Saves every change immediately so data survives server restarts.
-async function savePeople(people) {
-  await ensureDataFile();
-  await fs.writeFile(PEOPLE_FILE, `${JSON.stringify(people, null, 2)}\n`, "utf8");
 }
 
 module.exports = {

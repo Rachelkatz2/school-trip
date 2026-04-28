@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const crypto = require("crypto");
 const { CLASS_OPTIONS } = require("./constants");
 const { loadPeople, savePeople } = require("./storage");
 
@@ -10,23 +11,32 @@ app.use(cors());
 app.use(express.json());
 
 let people = [];
+const teacherSessions = new Map();
 
-// Returns all teachers from the list loaded from the JSON file.
 function getTeachers() {
   return people.filter((person) => person.type === "teacher");
 }
 
-// Finds the teacher used for simple API authorization.
 function findTeacherByIdNumber(idNumber) {
   return people.find(
     (person) => person.type === "teacher" && person.idNumber === idNumber
   );
 }
 
-// Protects routes that should be available only to registered teachers.
+function createTeacherToken(teacher) {
+  const token = crypto.randomUUID();
+  teacherSessions.set(token, teacher.idNumber);
+  return token;
+}
+
+function findTeacherByToken(token) {
+  const idNumber = teacherSessions.get(token);
+  return idNumber ? findTeacherByIdNumber(idNumber) : null;
+}
+
 function requireTeacher(req, res, next) {
-  const teacherIdNumber = req.header("x-teacher-id-number");
-  const teacher = findTeacherByIdNumber(teacherIdNumber);
+  const token = req.header("x-teacher-token");
+  const teacher = findTeacherByToken(token);
 
   if (!teacher) {
     return res.status(401).json({ message: "Teacher authorization required" });
@@ -36,7 +46,6 @@ function requireTeacher(req, res, next) {
   next();
 }
 
-// Allows creating the first teacher before any teacher account exists.
 function requireTeacherAfterSetup(req, res, next) {
   if (getTeachers().length === 0) {
     return next();
@@ -45,7 +54,6 @@ function requireTeacherAfterSetup(req, res, next) {
   return requireTeacher(req, res, next);
 }
 
-// Converts GPS coordinates from degrees/minutes/seconds to decimal degrees.
 function dmsToDecimal(degrees, minutes, seconds) {
   return Number(degrees) + Number(minutes) / 60 + Number(seconds) / 3600;
 }
@@ -58,7 +66,6 @@ app.get("/setup-status", (req, res) => {
   res.json({ hasTeachers: getTeachers().length > 0 });
 });
 
-// The full database is exposed only after teacher authorization.
 app.get("/people", requireTeacherAfterSetup, (req, res) => {
   res.json(people);
 });
@@ -71,7 +78,6 @@ app.get("/teachers", requireTeacher, (req, res) => {
   res.json(getTeachers());
 });
 
-// Lets a teacher retrieve only the students in her own class.
 app.get("/teachers/:idNumber/students", requireTeacher, (req, res) => {
   const { idNumber } = req.params;
 
@@ -115,7 +121,6 @@ app.get("/people/:idNumber", requireTeacher, (req, res) => {
   res.json(person);
 });
 
-// Adds a teacher or student and persists the updated list to disk.
 app.post("/people", requireTeacherAfterSetup, async (req, res) => {
   const { type, fullName, idNumber, className, password } = req.body;
 
@@ -169,7 +174,6 @@ app.post("/people", requireTeacherAfterSetup, async (req, res) => {
   res.status(201).json(newPerson);
 });
 
-// Simple teacher login used by the client before accessing protected routes.
 app.post("/login", (req, res) => {
   const { idNumber, password } = req.body;
 
@@ -190,6 +194,7 @@ app.post("/login", (req, res) => {
 
   res.json({
     message: "Login successful",
+    token: createTeacherToken(teacher),
     teacher: {
       id: teacher.id,
       fullName: teacher.fullName,
@@ -199,7 +204,6 @@ app.post("/login", (req, res) => {
   });
 });
 
-// Receives location updates in the required JSON format from the simulated tracker.
 app.post("/locations", async (req, res) => {
   const { ID, Coordinates, Time } = req.body;
 
@@ -242,7 +246,6 @@ app.post("/locations", async (req, res) => {
   });
 });
 
-// Loads persisted data first, then starts the API server.
 async function startServer() {
   people = await loadPeople();
 
