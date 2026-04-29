@@ -14,62 +14,62 @@ import { createRandomLocationPayload, getDistanceKm, hasLocation } from "./utils
 const LOGGED_IN_TEACHER_KEY = "hadasim.loggedInTeacher";
 
 const text = {
-  setupStatusError: "\u05d0\u05d9\u05e8\u05e2\u05d4 \u05e9\u05d2\u05d9\u05d0\u05d4 \u05d1\u05d1\u05d3\u05d9\u05e7\u05ea \u05de\u05e6\u05d1 \u05d4\u05de\u05e2\u05e8\u05db\u05ea",
-  loginRequired: "\u05d9\u05e9 \u05dc\u05d4\u05ea\u05d7\u05d1\u05e8 \u05db\u05de\u05d5\u05e8\u05d4 \u05db\u05d3\u05d9 \u05dc\u05e6\u05e4\u05d5\u05ea \u05d1\u05de\u05d0\u05d2\u05e8",
-  loadError: "\u05d0\u05d9\u05e8\u05e2\u05d4 \u05e9\u05d2\u05d9\u05d0\u05d4 \u05d1\u05d8\u05e2\u05d9\u05e0\u05ea \u05d4\u05e0\u05ea\u05d5\u05e0\u05d9\u05dd",
-  fillAllFields: "\u05e0\u05d0 \u05dc\u05de\u05dc\u05d0 \u05d0\u05ea \u05db\u05dc \u05d4\u05e9\u05d3\u05d5\u05ea",
-  invalidId: "\u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea \u05d7\u05d9\u05d9\u05d1\u05ea \u05dc\u05d4\u05db\u05d9\u05dc 9 \u05e1\u05e4\u05e8\u05d5\u05ea",
-  shortPassword: "\u05dc\u05de\u05d5\u05e8\u05d4 \u05d9\u05e9 \u05dc\u05d4\u05d6\u05d9\u05df \u05e1\u05d9\u05e1\u05de\u05d4 \u05d1\u05d0\u05d5\u05e8\u05da 4 \u05ea\u05d5\u05d5\u05d9\u05dd \u05dc\u05e4\u05d7\u05d5\u05ea",
-  added: "\u05e0\u05d5\u05e1\u05e3 \u05d1\u05d4\u05e6\u05dc\u05d7\u05d4",
-  duplicateId: "\u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea \u05d6\u05d5 \u05db\u05d1\u05e8 \u05e7\u05d9\u05d9\u05de\u05ea \u05d1\u05de\u05e2\u05e8\u05db\u05ea",
-  teacherFirst: "\u05d9\u05e9 \u05dc\u05d4\u05d5\u05e1\u05d9\u05e3 \u05de\u05d5\u05e8\u05d4 \u05e8\u05d0\u05e9\u05d5\u05e0\u05d4 \u05dc\u05e4\u05e0\u05d9 \u05d4\u05d5\u05e1\u05e4\u05ea \u05ea\u05dc\u05de\u05d9\u05d3\u05d5\u05ea",
-  addError: "\u05d0\u05d9\u05e8\u05e2\u05d4 \u05e9\u05d2\u05d9\u05d0\u05d4 \u05d1\u05d4\u05d5\u05e1\u05e4\u05ea \u05d4\u05e0\u05ea\u05d5\u05df",
-  loginMissing: "\u05e0\u05d0 \u05dc\u05d4\u05d6\u05d9\u05df \u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea \u05d5\u05e1\u05d9\u05e1\u05de\u05d4",
-  loginError: "\u05e4\u05e8\u05d8\u05d9 \u05d4\u05d4\u05ea\u05d7\u05d1\u05e8\u05d5\u05ea \u05e9\u05d2\u05d5\u05d9\u05d9\u05dd \u05d0\u05d5 \u05e9\u05d0\u05d9\u05e0\u05da \u05de\u05d5\u05e8\u05d4 \u05e8\u05e9\u05d5\u05de\u05d4",
-  logout: "\u05d4\u05ea\u05e0\u05ea\u05e7\u05ea \u05de\u05d4\u05de\u05e2\u05e8\u05db\u05ea",
-  locationError: "\u05d0\u05d9\u05e8\u05e2\u05d4 \u05e9\u05d2\u05d9\u05d0\u05d4 \u05d1\u05e2\u05d3\u05db\u05d5\u05df \u05d4\u05de\u05d9\u05e7\u05d5\u05dd",
-  title: "\u05de\u05e2\u05e8\u05db\u05ea \u05d8\u05d9\u05d5\u05dc \u05e9\u05e0\u05ea\u05d9",
-  kicker: "\u05e0\u05d9\u05d4\u05d5\u05dc \u05d5\u05d0\u05d9\u05db\u05d5\u05df \u05ea\u05dc\u05de\u05d9\u05d3\u05d5\u05ea",
-  school: "\u05d1\u05d9\u05ea \u05e1\u05e4\u05e8 \u05d1\u05e0\u05d5\u05ea \u05de\u05e9\u05d4",
-  subtitle: "\u05de\u05de\u05e9\u05e7 \u05dc\u05de\u05d5\u05e8\u05d5\u05ea \u05dc\u05e8\u05d9\u05e9\u05d5\u05dd \u05ea\u05dc\u05de\u05d9\u05d3\u05d5\u05ea \u05d5\u05de\u05d5\u05e8\u05d5\u05ea, \u05e2\u05d3\u05db\u05d5\u05df \u05de\u05d9\u05e7\u05d5\u05de\u05d9\u05dd \u05d5\u05d6\u05d9\u05d4\u05d5\u05d9 \u05d7\u05e8\u05d9\u05d2\u05d5\u05ea \u05de\u05e8\u05d7\u05e7",
-  students: "\u05ea\u05dc\u05de\u05d9\u05d3\u05d5\u05ea",
-  teachers: "\u05de\u05d5\u05e8\u05d5\u05ea",
-  distanceAlerts: "\u05d7\u05e8\u05d9\u05d2\u05d5\u05ea \u05de\u05e8\u05d7\u05e7",
-  locked: "\u05d4\u05de\u05d0\u05d2\u05e8, \u05d4\u05de\u05e4\u05d4 \u05d5\u05d4\u05d0\u05d9\u05db\u05d5\u05df \u05d6\u05de\u05d9\u05e0\u05d9\u05dd \u05dc\u05de\u05d5\u05e8\u05d5\u05ea \u05d1\u05dc\u05d1\u05d3. \u05d9\u05e9 \u05dc\u05d4\u05ea\u05d7\u05d1\u05e8 \u05db\u05de\u05d5\u05e8\u05d4 \u05db\u05d3\u05d9 \u05dc\u05e6\u05e4\u05d5\u05ea \u05d1\u05e0\u05ea\u05d5\u05e0\u05d9\u05dd.",
-  myClassStudents: "\u05ea\u05dc\u05de\u05d9\u05d3\u05d5\u05ea \u05d1\u05db\u05d9\u05ea\u05d4 \u05e9\u05dc\u05da",
-  farStudents: "\u05d9\u05e9 \u05ea\u05dc\u05de\u05d9\u05d3\u05d5\u05ea \u05e8\u05d7\u05d5\u05e7\u05d5\u05ea \u05de\u05d4\u05de\u05d5\u05e8\u05d4:",
-  filterByClass: "\u05e1\u05d9\u05e0\u05d5\u05df \u05ea\u05dc\u05de\u05d9\u05d3\u05d5\u05ea \u05dc\u05e4\u05d9 \u05db\u05d9\u05ea\u05d4",
-  allClasses: "\u05db\u05dc \u05d4\u05db\u05d9\u05ea\u05d5\u05ea",
-  studentList: "\u05e8\u05e9\u05d9\u05de\u05ea \u05ea\u05dc\u05de\u05d9\u05d3\u05d5\u05ea",
-  teacherList: "\u05e8\u05e9\u05d9\u05de\u05ea \u05de\u05d5\u05e8\u05d5\u05ea",
-  noStudents: "\u05e2\u05d3\u05d9\u05d9\u05df \u05dc\u05d0 \u05e0\u05d5\u05e1\u05e4\u05d5 \u05ea\u05dc\u05de\u05d9\u05d3\u05d5\u05ea",
-  noTeachers: "\u05e2\u05d3\u05d9\u05d9\u05df \u05dc\u05d0 \u05e0\u05d5\u05e1\u05e4\u05d5 \u05de\u05d5\u05e8\u05d5\u05ea",
-  addPerson: "\u05d4\u05d5\u05e1\u05e4\u05ea \u05ea\u05dc\u05de\u05d9\u05d3\u05d4",
-  addTeacher: "\u05d4\u05d5\u05e1\u05e4\u05ea \u05de\u05d5\u05e8\u05d4",
-  loginTitle: "\u05db\u05e0\u05d9\u05e1\u05ea \u05de\u05d5\u05e8\u05d4",
-  connectedAs: "\u05de\u05d7\u05d5\u05d1\u05e8\u05ea \u05db\u05de\u05d5\u05e8\u05d4:",
-  disconnect: "\u05d4\u05ea\u05e0\u05ea\u05e7\u05d5\u05ea",
-  fullName: "\u05e9\u05dd \u05de\u05dc\u05d0",
-  idNumber: "\u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea",
-  className: "\u05db\u05d9\u05ea\u05d4",
-  password: "\u05e1\u05d9\u05e1\u05de\u05d4",
-  chooseClass: "\u05d1\u05d7\u05e8\u05d9 \u05db\u05d9\u05ea\u05d4",
-  personType: "\u05e1\u05d5\u05d2 \u05de\u05e9\u05ea\u05de\u05e9",
-  student: "\u05ea\u05dc\u05de\u05d9\u05d3\u05d4",
-  teacher: "\u05de\u05d5\u05e8\u05d4",
-  submitStudent: "\u05d4\u05d5\u05e1\u05e4\u05ea \u05ea\u05dc\u05de\u05d9\u05d3\u05d4",
-  submitTeacher: "\u05d4\u05d5\u05e1\u05e4\u05ea \u05de\u05d5\u05e8\u05d4",
-  login: "\u05d4\u05ea\u05d7\u05d1\u05e8\u05d5\u05ea",
-  sendLocation: "\u05e9\u05dc\u05d7\u05d9 \u05d0\u05d9\u05db\u05d5\u05df",
-  updateLocation: "\u05e2\u05d3\u05db\u05e0\u05d9 \u05de\u05d9\u05e7\u05d5\u05dd",
-  locationExists: "\u05d9\u05e9 \u05de\u05d9\u05e7\u05d5\u05dd",
-  noLocation: "\u05d0\u05d9\u05df \u05de\u05d9\u05e7\u05d5\u05dd",
-  far: "\u05e8\u05d7\u05d5\u05e7\u05d4",
-  lastUpdate: "\u05e2\u05d3\u05db\u05d5\u05df \u05d0\u05d7\u05e8\u05d5\u05df:",
-  mapTitle: "\u05de\u05e4\u05ea \u05de\u05d9\u05e7\u05d5\u05de\u05d9\u05dd",
-  noUpdate: "\u05d0\u05d9\u05df \u05e2\u05d3\u05d9\u05d9\u05df",
-  status: "\u05e1\u05d8\u05d8\u05d5\u05e1:",
-  ok: "\u05ea\u05e7\u05d9\u05df",
+  setupStatusError: "אירעה שגיאה בבדיקת מצב המערכת",
+  loginRequired: "יש להתחבר כמורה כדי לצפות במאגר",
+  loadError: "אירעה שגיאה בטעינת הנתונים",
+  fillAllFields: "נא למלא את כל השדות",
+  invalidId: "תעודת זהות חייבת להכיל 9 ספרות",
+  shortPassword: "למורה יש להזין סיסמה באורך 4 תווים לפחות",
+  added: "נוסף בהצלחה",
+  duplicateId: "תעודת זהות זו כבר קיימת במערכת",
+  teacherFirst: "יש להוסיף מורה ראשונה לפני הוספת תלמידות",
+  addError: "אירעה שגיאה בהוספת הנתון",
+  loginMissing: "נא להזין תעודת זהות וסיסמה",
+  loginError: "פרטי ההתחברות שגויים או שאינך מורה רשומה",
+  logout: "התנתקת מהמערכת",
+  locationError: "אירעה שגיאה בעדכון המיקום",
+  title: "מערכת טיול שנתי",
+  kicker: "ניהול ואיכון תלמידות",
+  school: "בית ספר בנות משה",
+  subtitle: "ממשק למורות לרישום תלמידות ומורות, עדכון מיקומים וזיהוי חריגות מרחק",
+  students: "תלמידות",
+  teachers: "מורות",
+  distanceAlerts: "חריגות מרחק",
+  locked: "המאגר, המפה והאיכון זמינים למורות בלבד. יש להתחבר כמורה כדי לצפות בנתונים.",
+  myClassStudents: "תלמידות בכיתה שלך",
+  farStudents: "יש תלמידות רחוקות מהמורה:",
+  filterByClass: "סינון תלמידות לפי כיתה",
+  allClasses: "כל הכיתות",
+  studentList: "רשימת תלמידות",
+  teacherList: "רשימת מורות",
+  noStudents: "עדיין לא נוספו תלמידות",
+  noTeachers: "עדיין לא נוספו מורות",
+  addPerson: "הוספת תלמידה",
+  addTeacher: "הוספת מורה",
+  loginTitle: "כניסת מורה",
+  connectedAs: "מחוברת כמורה:",
+  disconnect: "התנתקות",
+  fullName: "שם מלא",
+  idNumber: "תעודת זהות",
+  className: "כיתה",
+  password: "סיסמה",
+  chooseClass: "בחרי כיתה",
+  personType: "סוג משתמש",
+  student: "תלמידה",
+  teacher: "מורה",
+  submitStudent: "הוספת תלמידה",
+  submitTeacher: "הוספת מורה",
+  login: "התחברות",
+  sendLocation: "שלחי איכון",
+  updateLocation: "עדכני מיקום",
+  locationExists: "יש מיקום",
+  noLocation: "אין מיקום",
+  far: "רחוקה",
+  lastUpdate: "עדכון אחרון:",
+  mapTitle: "מפת מיקומים",
+  noUpdate: "אין עדיין",
+  status: "סטטוס:",
+  ok: "תקין",
 };
 
 const state = {
@@ -86,6 +86,7 @@ const state = {
   people: [],
   myClassStudents: [],
   message: "",
+  messageType: "success",
 };
 
 let map;
@@ -141,13 +142,15 @@ function getFarStudents() {
   });
 }
 
-function showMessage(message) {
+function showMessage(message, type = "success") {
   state.message = message;
+  state.messageType = type;
   render();
 
   clearTimeout(messageTimer);
   messageTimer = setTimeout(() => {
     state.message = "";
+    state.messageType = "success";
     render();
   }, 2200);
 }
@@ -159,7 +162,7 @@ async function fetchSetupStatus() {
     render();
   } catch (error) {
     console.error("Error fetching setup status:", error);
-    showMessage(text.setupStatusError);
+    showMessage(text.setupStatusError, "error");
   }
 }
 
@@ -175,11 +178,11 @@ async function fetchPeople(token = state.loggedInTeacher?.token) {
     if (error.status === 401) {
       state.loggedInTeacher = null;
       localStorage.removeItem(LOGGED_IN_TEACHER_KEY);
-      showMessage(text.loginRequired);
+      showMessage(text.loginRequired, "error");
       return;
     }
 
-    showMessage(text.loadError);
+    showMessage(text.loadError, "error");
   }
 }
 
@@ -214,17 +217,17 @@ async function handleAddPerson(event) {
     : PERSON_TYPES.TEACHER;
 
   if (!state.fullName || !state.idNumber || !state.className) {
-    showMessage(text.fillAllFields);
+    showMessage(text.fillAllFields, "error");
     return;
   }
 
   if (!/^\d{9}$/.test(state.idNumber)) {
-    showMessage(text.invalidId);
+    showMessage(text.invalidId, "error");
     return;
   }
 
   if (typeToAdd === PERSON_TYPES.TEACHER && state.password.length < 4) {
-    showMessage(text.shortPassword);
+    showMessage(text.shortPassword, "error");
     return;
   }
 
@@ -247,7 +250,7 @@ async function handleAddPerson(event) {
     await fetchMyClassStudents();
   } catch (error) {
     console.error("Error adding person:", error);
-    showMessage(error.status === 409 ? text.duplicateId : text.addError);
+    showMessage(error.status === 409 ? text.duplicateId : text.addError, "error");
   }
 }
 
@@ -255,7 +258,7 @@ async function handleLogin(event) {
   event.preventDefault();
 
   if (!state.loginIdNumber || !state.loginPassword) {
-    showMessage(text.loginMissing);
+    showMessage(text.loginMissing, "error");
     return;
   }
 
@@ -273,12 +276,12 @@ async function handleLogin(event) {
     state.loginIdNumber = "";
     state.loginPassword = "";
     localStorage.setItem(LOGGED_IN_TEACHER_KEY, JSON.stringify(state.loggedInTeacher));
-    showMessage(`\u05e9\u05dc\u05d5\u05dd ${data.teacher.fullName}, \u05d4\u05ea\u05d7\u05d1\u05e8\u05ea \u05d1\u05d4\u05e6\u05dc\u05d7\u05d4`);
+    showMessage(`שלום ${data.teacher.fullName}, התחברת בהצלחה`);
     await fetchPeople(data.token);
     await fetchMyClassStudents(state.loggedInTeacher);
   } catch (error) {
     console.error("Error logging in:", error);
-    showMessage(text.loginError);
+    showMessage(text.loginError, "error");
   }
 }
 
@@ -296,12 +299,12 @@ async function handleSendLocation(personId) {
 
   try {
     await updateLocation(createRandomLocationPayload(person));
-    showMessage(`\u05de\u05d9\u05e7\u05d5\u05dd \u05e2\u05d5\u05d3\u05db\u05df \u05e2\u05d1\u05d5\u05e8 ${person.fullName}`);
+    showMessage(`מיקום עודכן עבור ${person.fullName}`);
     await fetchPeople();
     await fetchMyClassStudents();
   } catch (error) {
     console.error("Error sending location:", error);
-    showMessage(text.locationError);
+    showMessage(text.locationError, "error");
   }
 }
 
@@ -527,7 +530,11 @@ function render() {
         </div>
       </section>
 
-      ${state.message ? `<div class="message">${escapeHtml(state.message)}</div>` : ""}
+      ${
+        state.message
+          ? `<div class="message message--${state.messageType}">${escapeHtml(state.message)}</div>`
+          : ""
+      }
 
       <section class="top-forms-wrapper">
         ${

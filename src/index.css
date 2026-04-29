@@ -107,15 +107,29 @@ button {
 }
 
 .message {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  z-index: 10000;
+  transform: translateX(-50%);
   text-align: center;
-  background-color: #dcfce7;
-  color: #166534;
   padding: 12px;
   border-radius: 12px;
-  margin: 0 auto 20px;
-  max-width: 420px;
+  width: min(420px, calc(100% - 32px));
   font-weight: bold;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+}
+
+.message--success {
+  background-color: #dcfce7;
+  color: #166534;
   border: 1px solid #bbf7d0;
+}
+
+.message--error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
 }
 
 .top-forms-wrapper {
